@@ -1,0 +1,16 @@
+[Unit]
+Description=YOLO ESP32-S3 Camera Detector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/bikeyolo
+Environment=ORT_THREADS=2
+ExecStart=/home/pi/venva/bin/python /home/pi/bikeyolo/yolo_usbcam_esp32s3.py --esp32-url http://192.168.0.205/jpg --fps 3.0 --port 8687 --store-detected no
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
